@@ -60,13 +60,3 @@ Create the name of the service account to use
 {{- default "default" .Values.serviceAccount.name }}
 {{- end }}
 {{- end }}
-
-{{/*
-Container env list, shared by the app and the migrate job.
-*/}}
-{{- define "helm-charts.env" -}}
-{{- range .Values.env }}
-- name: {{ .name }}
-  value: {{ .value | quote }}
-{{- end }}
-{{- end }}
