@@ -1,0 +1,16 @@
+.git
+.github
+.agents
+.env
+.env.*
+!.env.example
+node_modules
+helm-charts
+/app
+/public/build
+/bootstrap/ssr
+/storage/logs/*
+!/storage/logs/.gitignore
+/storage/framework/air*
+tests
+*.md
