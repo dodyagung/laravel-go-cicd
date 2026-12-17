@@ -1,4 +1,8 @@
-{{- if .Values.migrate.enabled }}
+{{- $hasDatabase := false }}
+{{- range .Values.env }}
+{{- if and (eq .name "DATABASE_URL") .value }}{{ $hasDatabase = true }}{{- end }}
+{{- end }}
+{{- if and .Values.migrate.enabled $hasDatabase }}
 apiVersion: batch/v1
 kind: Job
 metadata:
